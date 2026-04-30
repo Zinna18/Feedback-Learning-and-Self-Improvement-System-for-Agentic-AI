@@ -1,0 +1,289 @@
+{
+  "metrics": {
+    "total_test_cases": 20,
+    "intent_accuracy_percentage": 50.0,
+    "entity_accuracy_percentage": 65.0,
+    "average_response_quality_score": 3.45
+  },
+  "detailed_results": [
+    {
+      "input": "Schedule a meeting with John for tomorrow at 10 AM",
+      "expected_intent": "schedule_meeting",
+      "predicted_intent": "schedule_meeting",
+      "intent_correct": true,
+      "expected_entities": {
+        "person": "John",
+        "time": "10 AM",
+        "date": "tomorrow"
+      },
+      "predicted_entities": {
+        "person": "John",
+        "date": "tomorrow",
+        "time": "10 AM"
+      },
+      "entities_correct": true,
+      "generated_response": "Subject: Meeting Scheduled with John for Tomorrow\n\nDear John,\n\nI am pleased to confirm that I have successfully scheduled a meeting with you for tomorrow at 10 AM. This meeting has been added to my calendar, and I will ensure that I am available and prepared for our discussion.\n\nTo confirm the details of our meeting, please find the information below:\n\n- Date: Tomorrow\n- Time: 10 AM\n\nI will send you a separate email with additional meeting details, including a meeting invite with a unique link and any necessary materials or preparation requirements.\n\nIf you have any questions or need to make any changes to the meeting, please do not hesitate to reach out to me. I look forward to our meeting tomorrow and to discussing the topics at hand.\n\nBest regards,\n[Your Name]",
+      "response_quality_score": 5
+    },
+    {
+      "input": "Set up a sync at 3 PM next Monday",
+      "expected_intent": "schedule_meeting",
+      "predicted_intent": "schedule_meeting",
+      "intent_correct": true,
+      "expected_entities": {
+        "time": "3 PM",
+        "date": "next Monday"
+      },
+      "predicted_entities": {
+        "date": "next Monday",
+        "time": "3 PM"
+      },
+      "entities_correct": true,
+      "generated_response": "Subject: Meeting Scheduled for Next Monday at 3 PM\n\nDear [User's Name],\n\nI am pleased to confirm that I have successfully scheduled a meeting for next Monday at 3 PM. This meeting has been added to our shared calendar for your convenience.\n\nTo ensure a smooth and productive meeting, I will be sending additional details, including the meeting agenda and any necessary materials, to your email separately. Please expect these details to arrive in your inbox shortly.\n\nIf you have any questions or need any further assistance, please do not hesitate to reach out. I am here to support you.\n\nThank you for your time, and I look forward to our meeting next Monday at 3 PM.\n\nBest regards,\n[Your AI Assistant's Name]",
+      "response_quality_score": 5
+    },
+    {
+      "input": "Book a room for a meeting with the sales team",
+      "expected_intent": "schedule_meeting",
+      "predicted_intent": "schedule_meeting",
+      "intent_correct": true,
+      "expected_entities": {
+        "group": "sales team"
+      },
+      "predicted_entities": {
+        "group": "sales team"
+      },
+      "entities_correct": true,
+      "generated_response": "Subject: Meeting Scheduled with the Sales Team\n\nDear [User],\n\nI am pleased to confirm that I have successfully scheduled a meeting with the Sales Team. The meeting details are as follows:\n\n- Meeting Topic: [To be discussed during the meeting]\n- Date: [Insert Date]\n- Time: [Insert Time]\n- Location: [Insert Location or Virtual Meeting Link]\n\nI have added this meeting to the calendar to ensure that all relevant parties are aware of the scheduled event. You will receive a separate email with additional details, including any necessary materials or preparation instructions.\n\nPlease note that I will send out a reminder to the Sales Team prior to the meeting to confirm their attendance.\n\nIf you have any further requests or need to make any changes to the meeting, please do not hesitate to reach out to me.\n\nThank you for your time, and I look forward to the meeting.\n\nBest regards,\n[Your Name]",
+      "response_quality_score": 4
+    },
+    {
+      "input": "Can we meet on Friday afternoon?",
+      "expected_intent": "schedule_meeting",
+      "predicted_intent": "schedule_meeting",
+      "intent_correct": true,
+      "expected_entities": {
+        "date": "Friday",
+        "time": "afternoon"
+      },
+      "predicted_entities": {
+        "date": "Friday",
+        "time": "afternoon"
+      },
+      "entities_correct": true,
+      "generated_response": "Subject: Meeting Scheduled for This Friday\n\nDear [User's Name],\n\nI am pleased to confirm that I have successfully scheduled a meeting for this Friday. The meeting details are as follows:\n\n- Date: This Friday\n- Time: Afternoon (Please note that the exact time will be confirmed separately, but we will schedule it for a convenient time slot in the afternoon.)\n\nI have added this meeting to our shared calendar to ensure that all relevant parties are aware of the scheduled event. You will receive a separate email with additional details, including the exact time, location, and any necessary materials or preparation.\n\nIf you have any further requests or changes, please do not hesitate to let me know. I will be happy to accommodate your needs.\n\nThank you for your time, and I look forward to our meeting on Friday.\n\nBest regards,\n[Your Name]",
+      "response_quality_score": 5
+    },
+    {
+      "input": "Create a task to review the Q3 report",
+      "expected_intent": "create_task",
+      "predicted_intent": "create_task",
+      "intent_correct": true,
+      "expected_entities": {
+        "task_description": "review the Q3 report"
+      },
+      "predicted_entities": {
+        "task_description": "review the Q3 report"
+      },
+      "entities_correct": true,
+      "generated_response": "Subject: Task Created: Review Q3 Report\n\nDear [User's Name],\n\nI am pleased to confirm that the task you requested has been successfully created. Below are the details of the task:\n\nTask Description: Review the Q3 report\n\nI have added this task to your task list and will ensure that it is included in our ongoing project management. You will receive a separate notification with additional details and any relevant attachments related to this task.\n\nIf you have any questions or need further assistance, please do not hesitate to reach out. I am here to support you throughout the task's completion.\n\nThank you for your prompt and I look forward to your progress on this task.\n\nBest regards,\n[Your AI Assistant]",
+      "response_quality_score": 5
+    },
+    {
+      "input": "Remind me to call Sarah at 5 PM",
+      "expected_intent": "create_task",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {
+        "task_description": "call Sarah",
+        "time": "5 PM"
+      },
+      "predicted_entities": {},
+      "entities_correct": false,
+      "generated_response": "I'm happy to confirm that the requested action has been successfully executed. However, I don't have any information about the specific action or entities involved. If you could provide more context or details about the action, I would be more than happy to provide a more tailored confirmation message.\n\nIn the meantime, I can offer a general confirmation message:\n\n\"Thank you for your request. I have successfully processed your action. If you have any further questions or need additional assistance, please don't hesitate to ask. I'm here to help.\"\n\nPlease let me know if there's anything else I can assist you with.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "Add 'buy groceries' to my todo list",
+      "expected_intent": "create_task",
+      "predicted_intent": "create_task",
+      "intent_correct": true,
+      "expected_entities": {
+        "task_description": "buy groceries"
+      },
+      "predicted_entities": {
+        "task_description": "buy groceries"
+      },
+      "entities_correct": true,
+      "generated_response": "Task created successfully.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "I need to finish the presentation by Tuesday",
+      "expected_intent": "create_task",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {
+        "task_description": "finish the presentation",
+        "date": "Tuesday"
+      },
+      "predicted_entities": {},
+      "entities_correct": false,
+      "generated_response": "I'm happy to confirm that the requested action has been successfully executed. However, I don't have any specific details about the action or entities involved. If you could provide more context or clarify the request, I would be more than happy to provide a detailed confirmation message.\n\nAlternatively, if you would like, I can provide a generic confirmation message that can be used in most cases:\n\n\"Thank you for your request. I have successfully executed the action. If you have any further questions or require additional assistance, please don't hesitate to ask. I'm here to help.\"\n\nPlease let me know if there's anything else I can assist you with.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "Cancel my 2 PM meeting",
+      "expected_intent": "cancel_meeting",
+      "predicted_intent": "cancel_meeting",
+      "intent_correct": true,
+      "expected_entities": {
+        "time": "2 PM"
+      },
+      "predicted_entities": {
+        "time": "2 PM"
+      },
+      "entities_correct": true,
+      "generated_response": "Meeting cancelled successfully.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "Remove the sync with HR tomorrow",
+      "expected_intent": "cancel_meeting",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {
+        "group": "HR",
+        "date": "tomorrow"
+      },
+      "predicted_entities": {},
+      "entities_correct": false,
+      "generated_response": "I'm happy to help, but it seems that I don't have enough information to provide a confirmation message. Could you please provide more context or details about the action that was executed? This will allow me to generate a more accurate and relevant confirmation message.\n\nAlternatively, if you would like to provide the intent and entities, I would be happy to assist you in generating a confirmation message.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "Delete the upcoming standup",
+      "expected_intent": "cancel_meeting",
+      "predicted_intent": "cancel_meeting",
+      "intent_correct": true,
+      "expected_entities": {},
+      "predicted_entities": {
+        "group": "sales team"
+      },
+      "entities_correct": true,
+      "generated_response": "Meeting cancelled successfully.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "I can't make the call with John anymore",
+      "expected_intent": "cancel_meeting",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {
+        "person": "John"
+      },
+      "predicted_entities": {},
+      "entities_correct": false,
+      "generated_response": "I'm not able to provide a confirmation message as I don't have any information about the action that was executed. Could you please provide more context or details about the intent and entities involved? This will allow me to generate a more accurate and relevant confirmation message.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "What's the weather like today?",
+      "expected_intent": "general_query",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {},
+      "predicted_entities": {},
+      "entities_correct": true,
+      "generated_response": "I'm glad I could assist you with your request. However, I don't have any information about the specific action you requested. Could you please provide more context or details about what you would like me to confirm? This will allow me to provide a more accurate and helpful response.\n\nIf you're ready to proceed, I can generate a confirmation message based on your request. Please let me know how I can assist you further.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "Tell me a joke",
+      "expected_intent": "general_query",
+      "predicted_intent": "general_query",
+      "intent_correct": true,
+      "expected_entities": {},
+      "predicted_entities": {},
+      "entities_correct": true,
+      "generated_response": "A man walked into a library and asked the librarian, \"Do you have any books on Pavlov's dogs and Schr\u00f6dinger's cat?\" The librarian replied, \"It rings a bell, but I'm not sure if it's here or not.\"",
+      "response_quality_score": 3
+    },
+    {
+      "input": "How many ounces are in a cup?",
+      "expected_intent": "general_query",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {},
+      "predicted_entities": {},
+      "entities_correct": true,
+      "generated_response": "I'm happy to confirm that the action has been successfully executed. However, I don't have any specific details about the action or entities involved. If you could provide more context or information about the action you requested, I would be more than happy to provide a detailed confirmation message.\n\nAlternatively, if you would like, I can provide a generic confirmation message that can be applied to most situations. Here it is:\n\n\"Thank you for your request. I have successfully executed the action. If you have any further questions or need additional assistance, please don't hesitate to ask. I'm here to help.\"\n\nPlease let me know how I can assist you further.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "Who is the CEO of Microsoft?",
+      "expected_intent": "general_query",
+      "predicted_intent": "general_query",
+      "intent_correct": true,
+      "expected_entities": {},
+      "predicted_entities": {
+        "person": "Satya Nadella"
+      },
+      "entities_correct": true,
+      "generated_response": "I am having trouble answering that right now.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "Schedule a call with marketing at 11 AM on Wednesday",
+      "expected_intent": "schedule_meeting",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {
+        "group": "marketing",
+        "time": "11 AM",
+        "date": "Wednesday"
+      },
+      "predicted_entities": {},
+      "entities_correct": false,
+      "generated_response": "I'm happy to confirm that the action has been successfully executed. However, I don't have any specific details to reference. If you could provide more context or information about the action, I'd be more than happy to generate a more detailed confirmation message.\n\nIf you'd like, I can also ask some follow-up questions to clarify what action was taken and provide a confirmation message accordingly. Please let me know how I can assist you further.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "Cancel the planning session for next week",
+      "expected_intent": "cancel_meeting",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {
+        "date": "next week"
+      },
+      "predicted_entities": {},
+      "entities_correct": false,
+      "generated_response": "I'm glad to hear that the action has been successfully executed. Unfortunately, I don't have any information about the specific action that was taken. If you could provide more context or details about the action, I would be happy to generate a confirmation message for you.\n\nHowever, if you would like, I can provide a general confirmation message that can be used in a variety of situations:\n\n\"Thank you for your request. I have successfully completed the action as requested. If you have any further questions or concerns, please don't hesitate to reach out. I'm here to help.\"\n\nPlease let me know if this meets your needs or if you would like me to generate a more specific message based on additional information.",
+      "response_quality_score": 3
+    },
+    {
+      "input": "Task: finalize the design document",
+      "expected_intent": "create_task",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {
+        "task_description": "finalize the design document"
+      },
+      "predicted_entities": {},
+      "entities_correct": false,
+      "generated_response": "I'm glad I could assist you. However, I don't have any information about the specific action taken or the entities involved. If you could provide more context or details about the action executed, I would be happy to generate a confirmation message tailored to your needs.\n\nPlease feel free to provide more information, and I'll be happy to assist you with a detailed, polite, and professional confirmation message.",
+      "response_quality_score": 5
+    },
+    {
+      "input": "Is the office open on weekends?",
+      "expected_intent": "general_query",
+      "predicted_intent": "unknown",
+      "intent_correct": false,
+      "expected_entities": {},
+      "predicted_entities": {},
+      "entities_correct": true,
+      "generated_response": "Unfortunately, I don't have any information about the action that was requested or the entities involved. Could you please provide more context or clarify the intent and entities so I can generate a confirmation message for you?",
+      "response_quality_score": 1
+    }
+  ]
+}

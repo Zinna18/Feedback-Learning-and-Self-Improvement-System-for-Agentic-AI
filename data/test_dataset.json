@@ -1,0 +1,139 @@
+[
+  {
+    "input": "Schedule a meeting with John for tomorrow at 10 AM",
+    "expected_intent": "schedule_meeting",
+    "expected_entities": {
+      "person": "John",
+      "time": "10 AM",
+      "date": "tomorrow"
+    }
+  },
+  {
+    "input": "Set up a sync at 3 PM next Monday",
+    "expected_intent": "schedule_meeting",
+    "expected_entities": {
+      "time": "3 PM",
+      "date": "next Monday"
+    }
+  },
+  {
+    "input": "Book a room for a meeting with the sales team",
+    "expected_intent": "schedule_meeting",
+    "expected_entities": {
+      "group": "sales team"
+    }
+  },
+  {
+    "input": "Can we meet on Friday afternoon?",
+    "expected_intent": "schedule_meeting",
+    "expected_entities": {
+      "date": "Friday",
+      "time": "afternoon"
+    }
+  },
+  {
+    "input": "Create a task to review the Q3 report",
+    "expected_intent": "create_task",
+    "expected_entities": {
+      "task_description": "review the Q3 report"
+    }
+  },
+  {
+    "input": "Remind me to call Sarah at 5 PM",
+    "expected_intent": "create_task",
+    "expected_entities": {
+      "task_description": "call Sarah",
+      "time": "5 PM"
+    }
+  },
+  {
+    "input": "Add 'buy groceries' to my todo list",
+    "expected_intent": "create_task",
+    "expected_entities": {
+      "task_description": "buy groceries"
+    }
+  },
+  {
+    "input": "I need to finish the presentation by Tuesday",
+    "expected_intent": "create_task",
+    "expected_entities": {
+      "task_description": "finish the presentation",
+      "date": "Tuesday"
+    }
+  },
+  {
+    "input": "Cancel my 2 PM meeting",
+    "expected_intent": "cancel_meeting",
+    "expected_entities": {
+      "time": "2 PM"
+    }
+  },
+  {
+    "input": "Remove the sync with HR tomorrow",
+    "expected_intent": "cancel_meeting",
+    "expected_entities": {
+      "group": "HR",
+      "date": "tomorrow"
+    }
+  },
+  {
+    "input": "Delete the upcoming standup",
+    "expected_intent": "cancel_meeting",
+    "expected_entities": {}
+  },
+  {
+    "input": "I can't make the call with John anymore",
+    "expected_intent": "cancel_meeting",
+    "expected_entities": {
+      "person": "John"
+    }
+  },
+  {
+    "input": "What's the weather like today?",
+    "expected_intent": "general_query",
+    "expected_entities": {}
+  },
+  {
+    "input": "Tell me a joke",
+    "expected_intent": "general_query",
+    "expected_entities": {}
+  },
+  {
+    "input": "How many ounces are in a cup?",
+    "expected_intent": "general_query",
+    "expected_entities": {}
+  },
+  {
+    "input": "Who is the CEO of Microsoft?",
+    "expected_intent": "general_query",
+    "expected_entities": {}
+  },
+  {
+    "input": "Schedule a call with marketing at 11 AM on Wednesday",
+    "expected_intent": "schedule_meeting",
+    "expected_entities": {
+      "group": "marketing",
+      "time": "11 AM",
+      "date": "Wednesday"
+    }
+  },
+  {
+    "input": "Cancel the planning session for next week",
+    "expected_intent": "cancel_meeting",
+    "expected_entities": {
+      "date": "next week"
+    }
+  },
+  {
+    "input": "Task: finalize the design document",
+    "expected_intent": "create_task",
+    "expected_entities": {
+      "task_description": "finalize the design document"
+    }
+  },
+  {
+    "input": "Is the office open on weekends?",
+    "expected_intent": "general_query",
+    "expected_entities": {}
+  }
+]

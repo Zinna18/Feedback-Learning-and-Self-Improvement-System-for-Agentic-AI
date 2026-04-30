@@ -1,0 +1,138 @@
+import json
+import os
+import requests
+from typing import Dict, Tuple
+
+# We will use the provided Groq API key from the environment
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
+if not GROQ_API_KEY:
+    raise ValueError("GROQ_API_KEY environment variable is missing")
+GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
+
+class NLP_Pipeline:
+    def __init__(self):
+        self.headers = {
+            "Authorization": f"Bearer {GROQ_API_KEY}",
+            "Content-Type": "application/json"
+        }
+        self.system_prompt = """
+        You are an advanced NLP system for a virtual assistant. Your task is to analyze user input and extract the intent and any relevant entities.
+        
+        Valid intents are:
+        - schedule_meeting
+        - create_task
+        - cancel_meeting
+        - general_query
+        - book_flight
+        - unknown
+        
+        Relevant entities to extract based on intent:
+        - time (e.g., 10 AM, afternoon, 6pm)
+        - date (e.g., tomorrow, Monday, today, next week)
+        - person (e.g., John, Sarah, Ram)
+        - group (e.g., sales team, HR)
+        - destination (e.g., New York, London, Paris)
+        - task_description (for create_task)
+        
+        CRITICAL INSTRUCTIONS:
+        1. Always extract relative dates like "today", "tomorrow", "now" into the "date" entity.
+        2. If the user asks to be reminded of something, classify it as "create_task" or "schedule_meeting" based on context, and be sure to extract the "date" and "time" if mentioned.
+        3. Extract all persons mentioned into the "person" entity.
+        
+        You must ONLY output valid JSON in the following format:
+        {
+            "intent": "detected_intent",
+            "entities": {
+                "entity_name": "entity_value"
+            }
+        }
+        Do not output any other text or markdown blocks, just the JSON.
+        """
+
+    def _call_groq(self, messages: list) -> dict:
+        payload = {
+            "model": "llama-3.1-8b-instant",
+            "messages": messages,
+            "temperature": 0.0,
+            "response_format": {"type": "json_object"}
+        }
+        try:
+            response = requests.post(GROQ_API_URL, headers=self.headers, json=payload, timeout=10)
+            response.raise_for_status()
+            content = response.json()["choices"][0]["message"]["content"]
+            return json.loads(content)
+        except Exception as e:
+            print(f"Groq API Error: {e}")
+            return {"intent": "unknown", "entities": {}}
+
+    def predict_and_extract(self, text: str) -> Tuple[str, Dict[str, str]]:
+        messages = [
+            {"role": "system", "content": self.system_prompt},
+            {"role": "user", "content": text}
+        ]
+        result = self._call_groq(messages)
+        intent = result.get("intent", "unknown")
+        entities = result.get("entities", {})
+        return intent, entities
+
+    # Keep these for backwards compatibility with evaluator, or refactor evaluator
+    def predict_intent(self, text: str) -> str:
+        intent, _ = self.predict_and_extract(text)
+        return intent
+
+    def extract_entities(self, text: str, intent: str) -> Dict[str, str]:
+        # This is a bit redundant if called separately in tests, but we'll optimize evaluator later
+        _, entities = self.predict_and_extract(text)
+        return entities
+
+def simulate_agent_execution(intent: str, entities: Dict[str, str], user_input: str = "") -> str:
+    """
+    Uses the LLM to generate a natural, personalized final response based on the valid intent and entities.
+    """
+    if intent == "general_query":
+        # Let LLM answer the general query
+        messages = [
+            {"role": "system", "content": "You are a helpful AI assistant. Answer the user's query clearly and concisely."},
+            {"role": "user", "content": user_input}
+        ]
+        payload = {
+            "model": "llama-3.1-8b-instant",
+            "messages": messages,
+            "temperature": 0.5
+        }
+        try:
+            response = requests.post(GROQ_API_URL, headers={"Authorization": f"Bearer {GROQ_API_KEY}"}, json=payload)
+            return response.json()["choices"][0]["message"]["content"].strip()
+        except Exception:
+            return "I am having trouble answering that right now."
+
+    # For structured intents, generate a confirmation message
+    messages = [
+        {"role": "system", "content": "You are an AI assistant. Generate a short, simple 1-2 sentence response. Never question the validity of the provided time or date. Do not use email formats or greetings. CRITICAL: If the intent is schedule_meeting, check if 'time' and 'person' are present in the entities. If either is missing, first acknowledge the details provided, then explicitly ask the user for the missing details (e.g. 'person' or 'time'). Do not ask for location. If time and person are present, just confirm the meeting successfully."},
+        {"role": "user", "content": f"Intent: {intent}, Entities: {json.dumps(entities)}"}
+    ]
+    payload = {
+        "model": "llama-3.1-8b-instant",
+        "messages": messages,
+        "temperature": 0.3
+    }
+    try:
+        response = requests.post(GROQ_API_URL, headers={"Authorization": f"Bearer {GROQ_API_KEY}"}, json=payload)
+        return response.json()["choices"][0]["message"]["content"].strip()
+    except Exception as e:
+        print(f"Error in simulate_agent_execution: {e}")
+        # Fallback messages
+        if intent == "schedule_meeting":
+            return "Meeting scheduled successfully."
+        elif intent == "cancel_meeting":
+            return "Meeting cancelled successfully."
+        elif intent == "create_task":
+            return "Task created successfully."
+        return "Action completed."
+
+# Singleton instance
+nlp = NLP_Pipeline()
+
+def process_request(user_input: str) -> Tuple[str, Dict[str, str], str]:
+    intent, entities = nlp.predict_and_extract(user_input)
+    return intent, entities, "llm_agent"
