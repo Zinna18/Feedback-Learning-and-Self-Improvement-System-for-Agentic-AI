@@ -11,7 +11,7 @@ def init_logger():
         with open(LOG_FILE, 'w') as f:
             json.dump([], f)
 
-def log_interaction(user_input: str, intent: str, entities: Dict[str, str], tool: str, response: str, error: str = None):
+def log_interaction(user_input: str, intent: str, entities: Dict[str, str], tool: str, response: str, error: str = None, plan: list = None, steps: list = None):
     init_logger()
     
     log_entry = {
@@ -21,7 +21,9 @@ def log_interaction(user_input: str, intent: str, entities: Dict[str, str], tool
         "extracted_entities": entities,
         "tool_used": tool,
         "final_response": response,
-        "error": error
+        "error": error,
+        "plan": plan,
+        "execution_steps": steps
     }
     
     try:

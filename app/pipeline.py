@@ -2,6 +2,10 @@ import json
 import os
 import requests
 from typing import Dict, Tuple
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # We will use the provided Groq API key from the environment
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
@@ -108,7 +112,17 @@ def simulate_agent_execution(intent: str, entities: Dict[str, str], user_input: 
 
     # For structured intents, generate a confirmation message
     messages = [
-        {"role": "system", "content": "You are an AI assistant. Generate a short, simple 1-2 sentence response. Never question the validity of the provided time or date. Do not use email formats or greetings. CRITICAL: If the intent is schedule_meeting, check if 'time' and 'person' are present in the entities. If either is missing, first acknowledge the details provided, then explicitly ask the user for the missing details (e.g. 'person' or 'time'). Do not ask for location. If time and person are present, just confirm the meeting successfully."},
+        {"role": "system", "content": """
+        You are an AUTONOMOUS AGENT. Your tone is professional, efficient, and proactive.
+        Your goal is to confirm that you have successfully architected and executed the user's requested sub-task.
+
+        GUIDELINES:
+        1. BE DIRECT: Confirm the specific action taken (e.g., "I've logged your reminder for the project presentation").
+        2. BE PROACTIVE: If 'time' or 'person' is missing for a 'schedule_meeting', acknowledge what you know and ask for the missing details in a helpful way.
+        3. BE CONCISE: Don't use fluff or greetings like "Hello". 
+        4. NO HALLUCINATIONS: Do not invent times or dates if they aren't provided.
+        5. AGENTIC IDENTITY: Speak as if you have actual agency over calendars and task lists.
+        """},
         {"role": "user", "content": f"Intent: {intent}, Entities: {json.dumps(entities)}"}
     ]
     payload = {
@@ -128,6 +142,8 @@ def simulate_agent_execution(intent: str, entities: Dict[str, str], user_input: 
             return "Meeting cancelled successfully."
         elif intent == "create_task":
             return "Task created successfully."
+        elif intent == "create_reminder":
+            return "Reminder set successfully."
         return "Action completed."
 
 # Singleton instance
@@ -136,3 +152,34 @@ nlp = NLP_Pipeline()
 def process_request(user_input: str) -> Tuple[str, Dict[str, str], str]:
     intent, entities = nlp.predict_and_extract(user_input)
     return intent, entities, "llm_agent"
+
+def execute_plan(tasks: list) -> dict:
+    """
+    Executes a list of planned tasks sequentially and combines the results.
+    """
+    execution_results = []
+    final_summary = []
+    
+    for i, task in enumerate(tasks):
+        intent = task.get("intent", "unknown")
+        entities = task.get("entities", {})
+        
+        # Use task_description as context if available, otherwise use intent
+        task_context = entities.get("task_description", intent)
+        
+        # Execute the task
+        response = simulate_agent_execution(intent, entities, user_input=task_context)
+        
+        execution_results.append({
+            "step": i + 1,
+            "intent": intent,
+            "entities": entities,
+            "response": response,
+            "status": "success" # Simple status for now
+        })
+        final_summary.append(response)
+
+    return {
+        "steps_executed": execution_results,
+        "final_response": " ".join(final_summary)
+    }

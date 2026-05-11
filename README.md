@@ -1,84 +1,111 @@
 <div style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;">
 
-<h1 style="font-family: 'Times New Roman', Times, serif; text-transform: uppercase;">PRODUCTION-READY AI ASSISTANT</h1>
+<h1 style="font-family: 'Times New Roman', Times, serif; text-transform: uppercase; text-align: center;">Advanced AI Assistant with Planning & Reasoning Engine</h1>
 
-<p style="font-family: 'Times New Roman', Times, serif; text-transform: lowercase; font-weight: normal; font-size: 1em;">
-This is a production-ready AI assistant system built with FastAPI, Python, and Groq LLMs. It demonstrates a complete lifecycle pipeline from NLP inference to guardrails, automated evaluation, and comprehensive monitoring.
+<p style="font-family: 'Times New Roman', Times, serif; font-size: 1.1em; text-align: center;">
+A Sophisticated Agentic AI Framework featuring Task Decomposition, Sequential Execution, and Multi-Turn Reasoning.
 </p>
 
-## Core Concepts
+---
 
-### What is Model Evaluation in NLP Systems?
-Model evaluation is the process of measuring the performance, accuracy, and reliability of an NLP model against a ground truth dataset or predefined criteria. In production systems, evaluation ensures that the model correctly understands user intents, accurately extracts entities, and provides high-quality responses before the system is deployed or updated.
+## Overview
 
-### What are Guardrails in AI?
-Guardrails are safety mechanisms and validation checks placed around an AI system to prevent incorrect, unsafe, or undesirable behavior. They ensure that the AI operates within strict boundaries. For example, if an AI fails to extract a required piece of information (like a time for a meeting), guardrails intercept the request and prompt the user instead of executing a broken action.
+This repository features a production-ready AI Assistant enhanced with a Planning and Reasoning Engine. Unlike traditional single-turn chatbots, this system can understand complex, multi-faceted user goals, decompose them into executable sub-tasks, and manage them sequentially while maintaining conversational context.
 
-### Why Monitoring is Important in Production Systems
-Monitoring provides real-time visibility into the health and performance of the AI system once it is live. It allows engineers to track error rates, API failures, model latency, and unexpected behaviors. Continuous monitoring is crucial for detecting drifts in data, capturing failure cases, and ensuring that the system remains reliable for end users.
+## Architecture
+
+### Planning Module (planner.py)
+The primary intelligence layer of the assistant. It uses LLM-assisted reasoning to analyze user input and break it down into a structured list of intents and entities. It supports:
+- **Task Decomposition**: Splitting multifaceted requests into distinct actions.
+- **Conversational Awareness**: Merging new information into previously discussed but incomplete tasks through slot filling.
+
+### Sequential Execution Pipeline (pipeline.py)
+Responsible for carrying out the generated plan. It iterates through tasks, validates them against guardrails, and executes them one by one, ensuring that the output of each step is captured and merged into a final response.
+
+### Guardrails & Evaluation (guardrails.py & evaluator.py)
+Ensures every sub-task is safe, correct, and complete before execution. It prevents hallucinations or invalid actions from being performed in a multi-step workflow.
+
+---
 
 ## Features
 
-- **LLM-Based NLP Pipeline**: Uses Groq (llama-3.1-8b-instant) for robust intent classification, entity extraction, and dynamic response generation.
-- **Strict Guardrails**: Input validation to ensure required fields are present (e.g., meeting time/date), handles empty inputs, and manages unknown intents gracefully with safe fallback responses.
-- **Robust Logging**: Comprehensive JSON-based logging for inputs, predicted intents, extracted entities, generated responses, and specific error types.
-- **Monitoring & Error Tracking**: Advanced metrics tracking total requests, failed predictions (unknown intent), guardrail triggers (missing entities), and overall success rates.
-- **Automated Evaluation System**: A sophisticated batch evaluation script that calculates:
-  - **Intent Accuracy**
-  - **Entity Extraction Accuracy**
-  - **Average Response Quality** (using an LLM-as-a-judge scoring from 1 to 5)
+- **Multi-Step Reasoning**: Handles complex requests by decomposing them into structured sub-tasks.
+- **Conversational Memory**: Maintains state across multiple turns to fill missing information.
+- **Voice-Enabled Interface**: Integrated Speech-to-Text and Text-to-Speech capabilities.
+- **Multilingual Support**: Real-time translation between English and French.
+- **Premium Glassmorphic UI**: A professional Streamlit interface with chronological dialogue history.
 
-## Installation
+---
 
-1. Install dependencies:
+## Assignment Analysis Q&A
+
+### What is task decomposition in AI?
+Task decomposition is the process of breaking down a complex, high-level objective into smaller, manageable, and discrete sub-tasks that can be executed individually by an agent.
+
+### Why is task decomposition critical for LLMs?
+LLMs have a finite reasoning window. By decomposing a task, the system reduces the complexity of any single step, which minimizes errors, prevents hallucinations, and allows for specialized validation at each stage.
+
+### What is AI Planning?
+AI Planning is the process of determining a sequence of actions that will lead from an initial state to a desired goal state. It involves identifying dependencies and the optimal order of operations.
+
+### What is the difference between single-step and multi-step reasoning?
+Single-step reasoning answers a direct question in one go. Multi-step reasoning requires intermediate logical steps or actions to reach a final conclusion, such as finding data, checking constraints, and then performing an action.
+
+### Why is planning important in intelligent systems?
+Planning allows an AI to be agentic rather than just reactive. It enables the system to handle long-horizon goals and provides a roadmap that can be monitored and adjusted if errors occur.
+
+### How does the Planning Engine handle multi-intent requests?
+The TaskPlanner analyzes the input and produces a structured array of tasks. For example, a request to both schedule a meeting and cancel a reminder results in two separate task objects.
+
+### What is slot filling in this assistant?
+Slot filling is a conversational technique where the assistant identifies missing required information and asks the user for those specific details, then merges the answers into the existing task context.
+
+### How does the system handle missing entities in a plan?
+If a sub-task is missing critical entities, the guardrails trigger a fallback response that acknowledges the details already provided and explicitly asks the user for the missing information.
+
+### Why use sequential execution instead of parallel?
+Sequential execution is safer for tasks with dependencies. It ensures that subsequent steps can utilize the results or state changes from previous actions.
+
+### How is conversational memory maintained?
+The system utilizes session state in the frontend and a history parameter in the backend API to pass previous conversation turns to the Planner for contextual awareness.
+
+### What role do Guardrails play in the planning process?
+Guardrails act as a safety filter for every sub-task in the plan. They ensure that even if the Planner generates a task, it isn't executed unless it meets strict safety and completeness criteria.
+
+### How does the system handle partial failures in a multi-step request?
+The system logs the failure of a specific step but continues to provide a merged response. Future iterations can implement stop-and-replan logic for critical failures.
+
+### What is the benefit of LLM-assisted planning over hardcoded logic?
+LLM-assisted planning is significantly more flexible. It can interpret natural language nuances and decompose tasks that were not explicitly pre-defined in the codebase.
+
+### How does the system support multiple languages?
+It employs a translator module that detects the input language, translates it for the internal processing engine, and then translates the final output back to the user's language.
+
+### What are the current limitations of the Planning Engine?
+The current engine is stateless across different user sessions and cannot currently handle tasks where a later step depends on a dynamic ID generated by an earlier step.
+
+### How can this architecture be scaled?
+Scaling can be achieved by transitioning to a distributed database for logging and using asynchronous message brokers for handling long-running task executions.
+
+---
+
+## Installation & Setup
+
+1. **Install Dependencies**:
    ```bash
    pip install -r requirements.txt
    ```
-2. Set your Groq API Key:
+2. **Configure Environment**:
+   Define your GROQ_API_KEY in a .env file.
+3. **Launch the Application**:
    ```bash
-   export GROQ_API_KEY="your_api_key_here"
+   streamlit run streamlit_app.py
    ```
 
-## Usage
+---
 
-### 1. Run the FastAPI Backend
-```bash
-uvicorn app.main:app --reload
-```
-The API will be available at `http://127.0.0.1:8000`.
-
-- `POST /chat`: Submit text. Example payload: `{"text": "Schedule a meeting for tomorrow at 10 AM"}`
-- `GET /logs`: Retrieve system logs.
-- `GET /metrics`: Retrieve usage metrics.
-
-### 2. Run the Evaluation
-```bash
-python run_evaluation.py
-```
-This script evaluates the system against `data/test_dataset.json` using the LLM for predictions and scoring. Output is saved to `evaluation/results.json`.
-
-### 3. Run the Streamlit UI (Bonus)
-```bash
-streamlit run streamlit_app.py
-```
-
-## Architecture & Analysis
-
-### Evaluation Approach & Metrics Used
-- **Approach**: We pass 20 diverse test cases through the complete LLM pipeline. 
-- **Metrics**: 
-  - *Intent Accuracy*: Exact match against the expected intent.
-  - *Entity Accuracy*: Ensures all expected entities are extracted.
-  - *Response Quality*: An independent LLM call judges the quality of the generated response against the user input on a 1-5 scale.
-
-### Guardrails Implemented
-- **Intent Validation**: Rejects unrecognized intents.
-- **Entity Validation**: Blocks execution if critical entities are missing (e.g., `time` or `date` for scheduling, `task_description` for tasks).
-- **Graceful Degradation**: Returns polite, helpful fallback messages instead of failing silently.
-
-### Observed Issues and Improvements
-- **API Rate Limiting**: Making concurrent or rapid requests to the LLM (like during batch evaluation) can cause `429 Too Many Requests` errors. Adding rate-limit handling and backoff sleeps is essential.
-- **Entity Extraction Formatting**: The LLM occasionally formats entities differently than the exact dataset expectation (e.g., "10:00 AM" vs "10 AM"). Future improvements could involve semantic similarity checks instead of strict string matching for entities.
-- **Data Persistence**: The current JSON-based logging is a bottleneck for high-concurrency systems. A transition to PostgreSQL or Elasticsearch is recommended for robust production monitoring.
+<p style="text-align: center; font-size: 0.8em; color: #64748b;">
+Designed for Advanced Agentic Coding and Planning.
+</p>
 
 </div>

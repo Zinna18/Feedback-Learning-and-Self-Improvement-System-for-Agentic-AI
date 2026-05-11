@@ -319,5 +319,509 @@
     "tool_used": "llm_agent",
     "final_response": "Your flight to Mumbai is booked for Sunday. Please note that the flight details will be sent to you separately.",
     "error": null
+  },
+  {
+    "timestamp": "2026-05-07T12:42:56.653769",
+    "input": "create meeting today",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "today"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "You've provided the date for the meeting as today. To proceed, I need to know the time and the person you'd like to meet with.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T12:44:32.838444",
+    "input": "create meeting today",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "today"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "You've provided the date for the meeting as today. To confirm the meeting, I need to know the time and person involved.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T12:58:56.778018",
+    "input": "create meeting today",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "today"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "You've provided the date for the meeting as today. To proceed, could you please tell me the time and the person you'd like to schedule the meeting with?",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T12:59:24.441345",
+    "input": "schedule a meeting for tomorrow at 10:00 a.m.",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": "10:00 a.m."
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Meeting scheduled for tomorrow at 10:00 a.m.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T12:59:36.854831",
+    "input": "schedule a meeting for tomorrow at 10:00 a.m.",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": "10:00 a.m."
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Meeting scheduled for tomorrow at 10:00 a.m.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T12:59:52.441933",
+    "input": "schedule a meeting for tomorrow at 10:00 a.m.",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": "10:00 a.m."
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Meeting scheduled for tomorrow at 10:00 a.m.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T13:04:49.719719",
+    "input": "schedule a meeting for tomorrow at 10:00 a.m.",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": "10:00 a.m."
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Meeting scheduled for tomorrow at 10:00 a.m.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T16:09:47.670949",
+    "input": "schedule a meeting for tomorrow at 10:00 a.m.",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": "10:00 a.m."
+    },
+    "tool_used": "llm_agent",
+    "final_response": "You've provided the date and time for the meeting as tomorrow at 10:00 a.m. Please provide the person you'd like to meet with.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T16:10:04.619781",
+    "input": "schedule a meeting for tomorrow at 10:00 a.m.",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": "10:00 a.m."
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Meeting scheduled for tomorrow at 10:00 a.m.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T16:15:15.518301",
+    "input": "suddenly meeting for tomorrow at 10:00 a.m.",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": "10:00 a.m."
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Meeting scheduled for tomorrow at 10:00 a.m.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T17:08:14.929097",
+    "input": "schedule a meeting for tomorrow at 10:00 a.m.",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": "10:00 a.m."
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Meeting scheduled for tomorrow at 10:00 a.m.",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-07T17:08:48.084064",
+    "input": "call",
+    "predicted_intent": "unknown",
+    "extracted_entities": {},
+    "tool_used": "llm_agent",
+    "final_response": "I'm sorry, I couldn't understand your request. Could you rephrase?",
+    "error": "Guardrails validation failed"
+  },
+  {
+    "timestamp": "2026-05-07T17:08:58.399886",
+    "input": "call",
+    "predicted_intent": "unknown",
+    "extracted_entities": {},
+    "tool_used": "llm_agent",
+    "final_response": "I'm sorry, I couldn't understand your request. Could you rephrase?",
+    "error": "Guardrails validation failed"
+  },
+  {
+    "timestamp": "2026-05-07T17:09:22.320759",
+    "input": "remind me tomorrow to call your mum",
+    "predicted_intent": "create_task",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "person": "mum"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Please provide the description of the task you want to create.",
+    "error": "Guardrails validation failed"
+  },
+  {
+    "timestamp": "2026-05-07T17:10:10.250247",
+    "input": "remind me tomorrow to call your mum",
+    "predicted_intent": "create_task",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "person": "mum"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Please provide the description of the task you want to create.",
+    "error": "Guardrails validation failed"
+  },
+  {
+    "timestamp": "2026-05-07T17:15:21.065249",
+    "input": "remind me ",
+    "predicted_intent": "create_task",
+    "extracted_entities": {
+      "date": "now"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Please provide the description of the task you want to create.",
+    "error": "Guardrails validation failed"
+  },
+  {
+    "timestamp": "2026-05-07T17:15:23.825322",
+    "input": "remind me ",
+    "predicted_intent": "create_task",
+    "extracted_entities": {
+      "date": "now"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Please provide the description of the task you want to create.",
+    "error": "Guardrails validation failed"
+  },
+  {
+    "timestamp": "2026-05-07T17:15:33.726244",
+    "input": "remind me ",
+    "predicted_intent": "create_task",
+    "extracted_entities": {
+      "date": "now"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "Please provide the description of the task you want to create.",
+    "error": "Guardrails validation failed"
+  },
+  {
+    "timestamp": "2026-05-07T17:16:02.440858",
+    "input": "to call mom",
+    "predicted_intent": "general_query",
+    "extracted_entities": {
+      "person": "mom"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "You can call your mom by:\n\n1. Dialing her phone number directly.\n2. Using a messaging app to call her (if she has a smartphone).\n3. Video calling her through apps like Zoom, Skype, or FaceTime.\n4. Using a voice assistant like Siri, Google Assistant, or Alexa to make the call.\n\nWhich method do you prefer?",
+    "error": null
+  },
+  {
+    "timestamp": "2026-05-11T14:00:07.297053",
+    "input": "ceate meeting tomorrow",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow"
+    },
+    "tool_used": "llm_agent",
+    "final_response": "You've provided the date for the meeting as tomorrow. However, to schedule a meeting, we also need to know the time and the person involved. Can you please provide the time and the person's name?",
+    "error": null,
+    "plan": null,
+    "execution_steps": null
+  },
+  {
+    "timestamp": "2026-05-11T14:05:45.767559",
+    "input": "create meeting tomorrow",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "You've provided the date for the meeting as tomorrow. However, to schedule a meeting, I also need to know the time and the person you'd like to meet with.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow"
+        },
+        "response": "You've provided the date for the meeting as tomorrow. However, to schedule a meeting, I also need to know the time and the person you'd like to meet with.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-11T14:08:17.098615",
+    "input": "create meeting today",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "today"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "You've provided the date for the meeting as today. To proceed, could you please provide the time and person you would like to meet with?",
+    "error": null,
+    "plan": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "today"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "today"
+        },
+        "response": "You've provided the date for the meeting as today. To proceed, could you please provide the time and person you would like to meet with?",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-11T14:08:54.882551",
+    "input": "9pm and ravi",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "today",
+      "time": "9pm",
+      "person": "Ravi"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "Meeting with Ravi is scheduled for 9pm today.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "today",
+          "time": "9pm",
+          "person": "Ravi"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "today",
+          "time": "9pm",
+          "person": "Ravi"
+        },
+        "response": "Meeting with Ravi is scheduled for 9pm today.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-11T14:09:30.465552",
+    "input": "book a flight ticket tomorrow",
+    "predicted_intent": "book_flight",
+    "extracted_entities": {
+      "date": "tomorrow"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "Please provide a destination for the flight.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow"
+        },
+        "response": "Please provide a destination for the flight.",
+        "error": "Guardrails/Eval failed"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-11T14:09:55.377193",
+    "input": "chennai",
+    "predicted_intent": "book_flight",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "destination": "chennai"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "Your flight to Chennai is booked for tomorrow. Please check your email for the flight details.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow",
+          "destination": "chennai"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow",
+          "destination": "chennai"
+        },
+        "response": "Your flight to Chennai is booked for tomorrow. Please check your email for the flight details.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-11T14:12:28.537860",
+    "input": "ceate meeting tomorrow",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "You've provided the date for the meeting as tomorrow. To finalize the meeting, I need to know the time and the person attending.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow"
+        },
+        "response": "You've provided the date for the meeting as tomorrow. To finalize the meeting, I need to know the time and the person attending.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-11T14:12:52.236121",
+    "input": "9pm and ram",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": "9pm",
+      "person": "ram"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "Meeting with Ram is scheduled for tomorrow at 9pm.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow",
+          "time": "9pm",
+          "person": "ram"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow",
+          "time": "9pm",
+          "person": "ram"
+        },
+        "response": "Meeting with Ram is scheduled for tomorrow at 9pm.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-11T14:21:57.934773",
+    "input": "Set a reminder for my project presentation",
+    "predicted_intent": "create_task",
+    "extracted_entities": {
+      "task_description": "project presentation"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "A new task titled \"project presentation\" has been created.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "create_task",
+        "entities": {
+          "task_description": "project presentation"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "create_task",
+        "entities": {
+          "task_description": "project presentation"
+        },
+        "response": "A new task titled \"project presentation\" has been created.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-11T14:32:53.288482",
+    "input": "Set a reminder for my project presentation",
+    "predicted_intent": "create_task",
+    "extracted_entities": {
+      "task_description": "project presentation"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've created a new task titled \"project presentation\" in your task list.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "create_task",
+        "entities": {
+          "task_description": "project presentation"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "create_task",
+        "entities": {
+          "task_description": "project presentation"
+        },
+        "response": "I've created a new task titled \"project presentation\" in your task list.",
+        "error": null
+      }
+    ]
   }
 ]

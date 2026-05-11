@@ -3,3 +3,10 @@ uvicorn
 pydantic
 streamlit
 requests
+python-dotenv
+deep-translator
+langdetect
+SpeechRecognition
+gTTS
+streamlit-mic-recorder
+pydub
