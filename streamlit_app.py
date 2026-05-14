@@ -11,6 +11,9 @@ from app.logger import log_interaction
 from app.monitor import get_metrics
 from app.translator import detect_language, translate_text
 from app.voice import speech_to_text, text_to_speech
+from app.feedback import save_feedback, generate_interaction_id
+from app.analytics import get_feedback_metrics
+from app.pipeline import process_correction
 from streamlit_mic_recorder import mic_recorder
 
 # Custom CSS for Premium UI
@@ -162,7 +165,8 @@ def process_chat_locally(text: str, history: list = None):
             "audio_path": audio_path,
             "detected_lang": detected_lang,
             "original_input": text,
-            "steps_executed": execution_results
+            "steps_executed": execution_results,
+            "interaction_id": generate_interaction_id()
         }
         
         log_interaction(text, primary_intent, primary_entities, "planning_engine", final_text, None, planned_tasks, execution_results)
@@ -186,6 +190,47 @@ with chat_container:
                 st.json({"intent": data["intent"], "entities": data["entities"], "steps": data.get("steps_executed")})
             if data.get("audio_path") and os.path.exists(data["audio_path"]):
                 st.audio(data["audio_path"])
+                
+            # Feedback & Correction UI
+            inter_id = data.get("interaction_id", "unknown")
+            if inter_id not in st.session_state:
+                st.session_state[f"fb_{inter_id}"] = False
+            
+            if not st.session_state[f"fb_{inter_id}"]:
+                col1, col2, col3 = st.columns([1,1,4])
+                with col1:
+                    if st.button("👍 Good", key=f"up_{inter_id}"):
+                        save_feedback(inter_id, "good", context={"intent": data["intent"], "entities": data["entities"]})
+                        st.session_state[f"fb_{inter_id}"] = True
+                        st.rerun()
+                with col2:
+                    if st.button("👎 Bad", key=f"down_{inter_id}"):
+                        st.session_state[f"show_correction_{inter_id}"] = True
+                        
+                if st.session_state.get(f"show_correction_{inter_id}"):
+                    fb_cat = st.selectbox("What was wrong?", ["wrong entity extraction", "incorrect schedule time", "bad translation", "poor response quality", "other"], key=f"cat_{inter_id}")
+                    correction_text = st.text_input("Please provide correction/preference (e.g. 'prefer morning'):", key=f"corr_{inter_id}")
+                    if st.button("Submit Feedback", key=f"sub_{inter_id}"):
+                        save_feedback(inter_id, fb_cat, correction_text, context={"intent": data["intent"], "entities": data["entities"]})
+                        
+                        # Process correction if text is provided
+                        if correction_text:
+                            with st.spinner("Re-processing..."):
+                                new_intent, new_entities = process_correction(correction_text, data["intent"], data["entities"])
+                                new_resp = simulate_agent_execution(new_intent, new_entities, correction_text)
+                                st.session_state.history.append({
+                                    "role": "bot",
+                                    "data": {
+                                        "intent": new_intent,
+                                        "entities": new_entities,
+                                        "response": new_resp,
+                                        "interaction_id": generate_interaction_id()
+                                    }
+                                })
+                        st.session_state[f"fb_{inter_id}"] = True
+                        st.rerun()
+            else:
+                st.caption("✅ Feedback submitted.")
 
 # Input Section at the Bottom
 st.markdown("---")
@@ -245,3 +290,13 @@ with st.sidebar:
             st.metric("Total Requests", m["total_requests"])
             st.metric("Success Rate", f"{m['success_rate_percentage']}%")
         except: st.error("Error loading metrics")
+        
+    st.header("Feedback Analytics")
+    if st.button("Refresh Feedback"):
+        try:
+            fm = get_feedback_metrics()
+            st.metric("Total Feedback", fm["total_feedback"])
+            st.metric("Positive Feedback", fm["positive_feedback"])
+            st.metric("Most Common Category", fm["most_common_category"])
+            st.metric("Improvement Trend", fm["improvement_trend"])
+        except: st.error("Error loading feedback metrics")

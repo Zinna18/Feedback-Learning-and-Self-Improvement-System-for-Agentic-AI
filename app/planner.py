@@ -3,6 +3,7 @@ import os
 import requests
 from typing import List, Dict, Any
 from dotenv import load_dotenv
+from app.feedback import get_user_profile
 
 # Load environment variables
 load_dotenv()
@@ -43,6 +44,9 @@ class TaskPlanner:
 
         HISTORY ANALYSIS:
         Prioritize information from history to complete pending tasks.
+        
+        USER PREFERENCES:
+        You will receive a set of user preferences. Apply these preferences to fill in missing details or override defaults if applicable (e.g. preferred meeting time, preferred name).
         """
 
     def plan(self, user_input: str, history: List[Dict[str, str]] = None) -> List[Dict[str, Any]]:
@@ -51,9 +55,12 @@ class TaskPlanner:
         if history:
             history_context = "Conversation History:\n" + "\n".join([f"{m['role'].upper()}: {m.get('text', '')}" for m in history[-5:]])
 
+        preferences = get_user_profile("default_user")
+        prefs_context = f"\nUser Preferences: {json.dumps(preferences)}" if preferences else ""
+
         messages = [
             {"role": "system", "content": self.system_prompt},
-            {"role": "user", "content": f"{history_context}\n\nNEW USER INPUT: {user_input}"}
+            {"role": "user", "content": f"{history_context}{prefs_context}\n\nNEW USER INPUT: {user_input}"}
         ]
         
         payload = {

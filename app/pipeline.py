@@ -2,7 +2,9 @@ import json
 import os
 import requests
 from typing import Dict, Tuple
+from typing import Dict, Tuple
 from dotenv import load_dotenv
+from app.feedback import get_user_profile
 
 # Load environment variables from .env file
 load_dotenv()
@@ -122,8 +124,11 @@ def simulate_agent_execution(intent: str, entities: Dict[str, str], user_input: 
         3. BE CONCISE: Don't use fluff or greetings like "Hello". 
         4. NO HALLUCINATIONS: Do not invent times or dates if they aren't provided.
         5. AGENTIC IDENTITY: Speak as if you have actual agency over calendars and task lists.
+        
+        USER PREFERENCES:
+        You will be provided with the user's preferences. Adapt your response to these preferences if relevant.
         """},
-        {"role": "user", "content": f"Intent: {intent}, Entities: {json.dumps(entities)}"}
+        {"role": "user", "content": f"Intent: {intent}, Entities: {json.dumps(entities)}, Preferences: {json.dumps(get_user_profile('default_user'))}"}
     ]
     payload = {
         "model": "llama-3.1-8b-instant",
@@ -183,3 +188,32 @@ def execute_plan(tasks: list) -> dict:
         "steps_executed": execution_results,
         "final_response": " ".join(final_summary)
     }
+
+def process_correction(user_correction: str, last_intent: str, last_entities: dict) -> Tuple[str, dict]:
+    """Uses LLM to explicitly handle user corrections on the previous action."""
+    messages = [
+        {"role": "system", "content": """
+        You are a correction agent. The user is correcting a previous action.
+        You will receive the previous intent and entities, and the user's correction.
+        Output ONLY valid JSON with the updated intent and entities.
+        Example: If previous was schedule_meeting with {"person": "John"}, and user says "Not John, with Alex",
+        Output: {"intent": "schedule_meeting", "entities": {"person": "Alex"}}
+        """},
+        {"role": "user", "content": f"Previous Intent: {last_intent}\nPrevious Entities: {json.dumps(last_entities)}\nCorrection: {user_correction}"}
+    ]
+    
+    payload = {
+        "model": "llama-3.1-8b-instant",
+        "messages": messages,
+        "temperature": 0.0,
+        "response_format": {"type": "json_object"}
+    }
+    
+    try:
+        response = requests.post(GROQ_API_URL, headers={"Authorization": f"Bearer {GROQ_API_KEY}"}, json=payload)
+        content = response.json()["choices"][0]["message"]["content"]
+        result = json.loads(content)
+        return result.get("intent", last_intent), result.get("entities", last_entities)
+    except Exception as e:
+        print(f"Correction Error: {e}")
+        return last_intent, last_entities

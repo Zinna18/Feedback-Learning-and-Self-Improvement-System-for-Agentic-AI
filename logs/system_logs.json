@@ -823,5 +823,305 @@
         "error": null
       }
     ]
+  },
+  {
+    "timestamp": "2026-05-14T12:15:56.966762",
+    "input": "create meeting tomorrow",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": null,
+      "person": null,
+      "group": null
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've scheduled a meeting for tomorrow, but I need the time and person to complete the booking. Please provide the time and the person you'd like to meet with.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow",
+          "time": null,
+          "person": null,
+          "group": null
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow",
+          "time": null,
+          "person": null,
+          "group": null
+        },
+        "response": "I've scheduled a meeting for tomorrow, but I need the time and person to complete the booking. Please provide the time and the person you'd like to meet with.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-14T12:16:46.700446",
+    "input": "9pm and ram",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "time": "9pm",
+      "date": "tomorrow",
+      "person": "ram"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've scheduled a meeting for 9pm tomorrow with Ram.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "time": "9pm",
+          "date": "tomorrow",
+          "person": "ram"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "time": "9pm",
+          "date": "tomorrow",
+          "person": "ram"
+        },
+        "response": "I've scheduled a meeting for 9pm tomorrow with Ram.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-14T12:17:23.962081",
+    "input": "remind me tomorrow meeting",
+    "predicted_intent": "create_reminder",
+    "extracted_entities": {
+      "time": "tomorrow",
+      "task_description": "meeting"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've logged your reminder for the meeting set for tomorrow.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "create_reminder",
+        "entities": {
+          "time": "tomorrow",
+          "task_description": "meeting"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "create_reminder",
+        "entities": {
+          "time": "tomorrow",
+          "task_description": "meeting"
+        },
+        "response": "I've logged your reminder for the meeting set for tomorrow.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-14T12:18:02.205338",
+    "input": "book flight tomorrow",
+    "predicted_intent": "book_flight",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "destination": null
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've searched for flights for tomorrow but couldn't find a destination specified in your request. Please provide the destination to proceed with booking a flight.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow",
+          "destination": null
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow",
+          "destination": null
+        },
+        "response": "I've searched for flights for tomorrow but couldn't find a destination specified in your request. Please provide the destination to proceed with booking a flight.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-14T12:18:21.791225",
+    "input": "madurai",
+    "predicted_intent": "book_flight",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "destination": "madurai"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've booked a flight for tomorrow to Madurai.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow",
+          "destination": "madurai"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow",
+          "destination": "madurai"
+        },
+        "response": "I've booked a flight for tomorrow to Madurai.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-14T12:18:47.330620",
+    "input": "book a flight ticket day of tomorrow",
+    "predicted_intent": "book_flight",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "destination": "Madurai"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've booked a flight for tomorrow to Madurai. Your flight details are now available in your calendar.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow",
+          "destination": "Madurai"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "date": "tomorrow",
+          "destination": "Madurai"
+        },
+        "response": "I've booked a flight for tomorrow to Madurai. Your flight details are now available in your calendar.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-14T12:19:17.948495",
+    "input": "book flight ticket today",
+    "predicted_intent": "book_flight",
+    "extracted_entities": {
+      "destination": "Madurai",
+      "date": "today"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've searched for flights to Madurai departing today. Unfortunately, I couldn't find any available flights for today. Please provide an alternative date or I can assist you with booking a flight for a different date.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "destination": "Madurai",
+          "date": "today"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "book_flight",
+        "entities": {
+          "destination": "Madurai",
+          "date": "today"
+        },
+        "response": "I've searched for flights to Madurai departing today. Unfortunately, I couldn't find any available flights for today. Please provide an alternative date or I can assist you with booking a flight for a different date.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-14T16:03:32.340907",
+    "input": "create meeting tomorrow ",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "tomorrow",
+      "time": null,
+      "person": null,
+      "group": null
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've scheduled a meeting for tomorrow, but I need the time and person to finalize the details. Please provide the time and person to schedule the meeting.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow",
+          "time": null,
+          "person": null,
+          "group": null
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "tomorrow",
+          "time": null,
+          "person": null,
+          "group": null
+        },
+        "response": "I've scheduled a meeting for tomorrow, but I need the time and person to finalize the details. Please provide the time and person to schedule the meeting.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-05-14T16:04:46.416638",
+    "input": "create meeting today",
+    "predicted_intent": "schedule_meeting",
+    "extracted_entities": {
+      "date": "today"
+    },
+    "tool_used": "planning_engine",
+    "final_response": "I've scheduled a meeting for today.",
+    "error": null,
+    "plan": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "today"
+        }
+      }
+    ],
+    "execution_steps": [
+      {
+        "intent": "schedule_meeting",
+        "entities": {
+          "date": "today"
+        },
+        "response": "I've scheduled a meeting for today.",
+        "error": null
+      }
+    ]
   }
 ]

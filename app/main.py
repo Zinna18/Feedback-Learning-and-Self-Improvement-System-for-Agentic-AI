@@ -7,12 +7,25 @@ from app.planner import planner
 from app.guardrails import validate_input, format_final_response
 from app.logger import log_interaction, get_logs
 from app.monitor import get_metrics
+from app.feedback import save_feedback, generate_interaction_id
+from app.analytics import get_feedback_metrics
 
 app = FastAPI(title="AI Assistant API", description="Production-ready AI Assistant with Planning Engine")
 
 class ChatRequest(BaseModel):
     text: str
     history: List[Dict[str, str]] = []
+
+class FeedbackRequest(BaseModel):
+    interaction_id: str
+    category: str
+    text: str = ""
+    context: Dict[str, Any] = None
+
+class CorrectionRequest(BaseModel):
+    user_correction: str
+    last_intent: str
+    last_entities: Dict[str, str]
 
 class ChatResponse(BaseModel):
     intent: str
@@ -83,12 +96,37 @@ async def chat_endpoint(request: ChatRequest):
         steps=execution_results
     )
     
+    # Generate Interaction ID for feedback tracking
+    interaction_id = generate_interaction_id()
+
     return {
         "intent": primary_intent,
         "entities": primary_entities,
         "response": combined_response,
-        "steps_executed": execution_results
+        "steps_executed": execution_results,
+        "interaction_id": interaction_id
     }
+
+@app.post("/feedback")
+async def feedback_endpoint(request: FeedbackRequest):
+    save_feedback(request.interaction_id, request.category, request.text, request.context)
+    return {"status": "success", "message": "Feedback saved"}
+
+from app.pipeline import process_correction
+
+@app.post("/correction")
+async def correction_endpoint(request: CorrectionRequest):
+    new_intent, new_entities = process_correction(request.user_correction, request.last_intent, request.last_entities)
+    step_response = simulate_agent_execution(new_intent, new_entities, request.user_correction)
+    return {
+        "intent": new_intent,
+        "entities": new_entities,
+        "response": step_response
+    }
+
+@app.get("/analytics/feedback")
+async def feedback_analytics_endpoint():
+    return get_feedback_metrics()
 
 @app.get("/logs")
 async def logs_endpoint():
